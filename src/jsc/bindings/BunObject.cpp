@@ -754,6 +754,11 @@ JSC_DEFINE_HOST_FUNCTION(functionPathToFileURL, (JSC::JSGlobalObject * lexicalGl
     auto throwScope = DECLARE_THROW_SCOPE(vm);
     auto pathValue = callFrame->argument(0);
 
+    if (!pathValue.isString()) {
+        Bun::ERR::INVALID_ARG_TYPE(throwScope, lexicalGlobalObject, "path"_s, "string"_s, pathValue);
+        return {};
+    }
+
     JSValue jsValue;
 
     {

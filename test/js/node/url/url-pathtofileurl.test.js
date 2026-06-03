@@ -171,8 +171,7 @@ describe("url.pathToFileURL", () => {
     }
   });
 
-  // TODO: Support throwing correct exception for non-string params.
-  test.todo("non-string parameter", () => {
+  test("non-string parameter", () => {
     for (const badPath of [
       undefined,
       null,
